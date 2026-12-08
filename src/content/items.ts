@@ -7,7 +7,7 @@
  *   - itemCatalog      the confirmed items, with the wording, the icon and the description of each
  *   - appraisalItems   Appraisal's ribbon (the primary list of the "mixed items" group: Appraisal, Replace-pwshp, Home Value)
  *   - replacePwshpItems  Replace-pwshp's cards: the same confirmed items (its own order and one label), plus a catch-all
- *   - homeValueItems   Home Value's nine cards (illustrations in public/images/home-value/)
+ *   - homeValueItems   Home Value's nine cards (photos in public/images/home-value/)
  *
  * NOT here, on purpose: the pieces that belong to one metal (Silver's six silver categories and Gold's cards are
  * hand-written in src/pages/silver.astro and gold*.astro, and describe that LP's own offer), and Downsizing's categories
@@ -142,27 +142,35 @@ export const replacePwshpItems: ItemCard[] = [
 export interface HomeValueItem {
   /** Visible name. */
   name: string;
-  /** File stem in public/images/home-value/ (<image>-sample.svg). */
+  /** File name in public/images/home-value/. */
   image: string;
+  /** Pixel size of the file, for the img width and height. */
+  width: number;
+  height: number;
   alt: string;
   /** Name for running text (the FAQ answer). */
   plain: string;
 }
 
-/** Home Value's nine cards, as approved on 2026-10-08. See the TODO at the top of this file. */
+/**
+ * Home Value's nine cards, as approved on 2026-10-08. See the TODO at the top of this file.
+ * Photos (2026-12-08): stock photos, listed with their licenses in public/images/home-value/README.md.
+ */
 export const homeValueItems: HomeValueItem[] = [
-  { name: 'Bags', image: 'bags', alt: 'Illustration of a handbag.', plain: 'bags' },
-  { name: 'Watches', image: 'watches', alt: 'Illustration of a wristwatch.', plain: 'watches' },
-  { name: 'Jewelry and accessories', image: 'jewelry', alt: 'Illustration of a necklace and earrings.', plain: 'jewelry and accessories' },
-  { name: 'Tableware', image: 'tableware', alt: 'Illustration of a cup and plates.', plain: 'tableware' },
-  { name: 'Cameras', image: 'cameras', alt: 'Illustration of a camera.', plain: 'cameras' },
-  { name: 'Musical instruments', image: 'instruments', alt: 'Illustration of a guitar.', plain: 'musical instruments' },
-  { name: 'Coins and stamps', image: 'coins-stamps', alt: 'Illustration of coins and a postage stamp.', plain: 'coins and stamps' },
-  { name: 'Art and antiques', image: 'art-antiques', alt: 'Illustration of framed art and a vase.', plain: 'art and antiques' },
+  { name: 'Bags', image: 'item-bags.jpg', width: 1000, height: 662, alt: 'Photo of a leather handbag.', plain: 'bags' },
+  { name: 'Watches', image: 'item-watches.jpg', width: 1000, height: 667, alt: 'Photo of a wristwatch on a wooden table.', plain: 'watches' },
+  { name: 'Jewelry and accessories', image: 'item-jewelry.jpg', width: 1000, height: 750, alt: 'Photo of gold and silver jewelry.', plain: 'jewelry and accessories' },
+  { name: 'Tableware', image: 'item-tableware.jpg', width: 1000, height: 668, alt: 'Photo of a porcelain tea set.', plain: 'tableware' },
+  { name: 'Cameras', image: 'item-film-camera.jpg', width: 1000, height: 667, alt: 'Photo of a vintage film camera and a leather case on a wooden table.', plain: 'cameras' },
+  { name: 'Musical instruments', image: 'item-instruments.jpg', width: 1000, height: 667, alt: 'Photo of a woman playing an acoustic guitar.', plain: 'musical instruments' },
+  { name: 'Coins and stamps', image: 'item-coins.jpg', width: 1000, height: 662, alt: 'Photo of old coins on a stamped envelope.', plain: 'coins and stamps' },
+  { name: 'Art and antiques', image: 'item-art.jpg', width: 1000, height: 667, alt: 'Photo of a framed print and a vase on a cabinet.', plain: 'art and antiques' },
   {
     name: 'Other belongings you would like us to assess',
-    image: 'other',
-    alt: 'Illustration of a vase and a storage box.',
+    image: 'item-other.jpg',
+    width: 1000,
+    height: 1000,
+    alt: 'Photo of a blue and white porcelain vase.',
     plain: 'other belongings',
   },
 ];

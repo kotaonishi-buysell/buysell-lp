@@ -7,6 +7,16 @@
 - The repository contains /downsizing, not the source document's silver page. Its content and behavior are preserved. No silver-page files or old same-day-payment claims were imported.
 - Home Value now has an independent page, configuration, form and stylesheet. It does not import the legacy company placeholders, consent copy, scripts or submit stub.
 
+## Photo redesign (2026-12-08)
+A static HTML delivery from the production company was moved into this Astro page. What changed:
+- Look: yellow and near-black, Anton (headings) and Manrope (text), both self-hosted. Photos replace the SVG illustrations. See "2026-12-08 photo redesign" at the top of the design system.
+- Hero: the lead paragraph, the note under the buttons and the "One item is enough." tag on the picture are gone; the phone button is now a text link ("or call ..."); the third point reads "Just curious? That's welcome."; a line with the Texas registration number and "Part of BuySell Technologies Co., Ltd. (Tokyo: 7685)" was added (the same line as the Gold LP).
+- "Sound familiar?": photos instead of the numbers 01–03, and a call/request row under it.
+- Section order: "How a home visit works" now comes before "Know the value. Then decide."; the FAQ moved under the latter. The "Know the value" lead was shortened.
+- "Illustration." became "Photo for illustration only." (two captions and ten alt texts).
+- The FAQ items open and close with a short animation (src/scripts/home-value.ts; off with reduced motion).
+Waiting for the client's approval: the alt texts, the copy changes above and the caption wording.
+
 ## Implemented
 Seven sections in the required order; brand identification; nine categories; ten FAQs; the appraisers block (two portraits, shared with /silver) in place of the example inquiries and the three cards (2026-11-24); a mobile-only follow-me bar (src/components/home-value/StickyBar.astro); the group note without a draft label.
 Confirmed copy includes Dallas–Fort Worth and surrounding areas, free appraisal and travel, one-item visits, additional items during the visit, value-only inquiries and bank-transfer payment by the end of the next calendar day after the customer agrees to sell.
@@ -24,7 +34,7 @@ Validation errors, sending/duplicate prevention, explicit preview outcome, servi
 - Validation and delivery boundary (shared): src/lib/contact-form.ts. Endpoint and form copy (shared): src/content/contact-form.ts.
 - Browser behavior and local measurement: src/scripts/home-value.ts (the shared form logic is src/scripts/contact-form.ts).
 - Design: src/styles/home-value.css.
-- Original SVG samples: public/images/home-value/*-sample.svg. These are labeled illustrations, not actual people or photography. Replace with approved photography and update image paths, dimensions and alt text.
+- Photos: public/images/home-value/ (photo redesign, 2026-12-08). Seventeen are Adobe Stock watermarked previews whose licenses are not bought yet; the list, the stock IDs and the replacement steps are in public/images/home-value/README.md. They are captioned "Photo for illustration only."
 
 ## Operational versus unconfigured
 | Boundary | Current status |
@@ -62,5 +72,5 @@ Phone events represent tap intent; accepted requests are not confirmed appointme
 
 ## Public-launch dependencies
 Done: the phone number, the company and OCCC details (the footer prints the registration number and the OCCC contact line, from company.ts), the privacy pages, the canonical URL, and no draft wording on the page.
-Still open: the decision to publish this LP next to Appraisal (the two make nearly the same offer); the images (ten original SVG illustrations, captioned "Illustration.", or approved photography); the purchase-count source and reporting period (until then the count is not shown); an OG image; whether it should load Google Tag Manager like the other LPs (it does not: no ad or analytics tags); approved SMS consent wording; the receiving destination for requests (shared form on Netlify Forms; Jobber is not connected); exact ZIP coverage if automatic coverage checks are wanted.
+Still open: the decision to publish this LP next to Appraisal (the two make nearly the same offer); the photo licenses (17 Adobe Stock photos are still watermarked previews: buy the licenses and replace the files before this design goes to production; public/images/home-value/README.md); the purchase-count source and reporting period (until then the count is not shown); an OG image; whether it should load Google Tag Manager like the other LPs (it does not: no ad or analytics tags); approved SMS consent wording; the receiving destination for requests (shared form on Netlify Forms; Jobber is not connected); exact ZIP coverage if automatic coverage checks are wanted.
 No unsupported cancellation, item collection, staff credential or security-standard claims have been added.

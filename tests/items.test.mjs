@@ -38,9 +38,9 @@ test('the sentences that list the items come from the same lists', () => {
   for (const item of homeValueItems) assert(homeValueItemsText.includes(item.plain), item.plain);
 });
 
-test('every Home Value card has its illustration in public/', () => {
+test('every Home Value card has its photo in public/', () => {
   const files = new Set(readdirSync(new URL('public/images/home-value/', root)));
-  for (const item of homeValueItems) assert(files.has(`${item.image}-sample.svg`), item.image);
+  for (const item of homeValueItems) assert(files.has(item.image), item.image);
 });
 
 test('joinNames writes a list as a sentence', () => {
