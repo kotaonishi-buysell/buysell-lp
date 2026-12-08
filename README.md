@@ -12,14 +12,15 @@
 
 ## 新LP: Home Value
 
-- URL: `/home-value`（**公開中**。2026-11-19 に下書きから公開）。`/` は `/silver` へリダイレクトします。
+- URL: `/home-value`（**公開中**。2026-11-19 に下書きから公開）。**2026-12-08 から、写真版デザインの本番テスト中で、検索には出しません（`noindex`）。** 写真のライセンス版への差し替えが済んだら、`src/content/lps/home-value/index.ts` の `meta.noindex` を消して、検索に戻します。`/` は `/silver` へリダイレクトします。
 - 文言・事業設定・制作メモ: [src/content/lps/home-value/](src/content/lps/home-value/README.md)
 - 機能・コピー要件: [home-value.en.md](docs/requirements/home-value.en.md)
 - 専用ページ: `src/pages/home-value.astro`（既存LPのダミー情報・フォーム送信スタブを読み込まない）
 - 新デザイン仕様: [Home Value DESIGN_SYSTEM.md](docs/design/home-value/DESIGN_SYSTEM.md)
 - 開発ルール: [AGENTS.md](AGENTS.md)
 - 専用スタイル: `src/styles/home-value.css`（`body[data-lp="home-value"]` に限定）
-- 写真の配置先: `public/images/home-value/`。現在は仮イラスト10点を表示しています。
+- 写真の配置先: `public/images/home-value/`。2026-12-08 の写真版デザインで、写真18点に替えました。**うち17点は Adobe Stock の透かし入りプレビュー（ライセンス未購入）で、本番に出す前に購入と差し替えが必要です**（一覧と手順は [public/images/home-value/README.md](public/images/home-value/README.md)）。
+- フォント: Anton と Manrope を自前ホスト（`public/fonts/`、OFL）。Google Fonts などの外部サービスは読み込みません。
 
 同じAstroアプリ内で新LP専用のページとフォームを管理します。
 電話番号未設定時は発信できない表示にし、送信先未接続のフォームは希望日時のローカル入力確認だけを行います。正式な受信先の了承前に送信完了や予約確定を表示しません。

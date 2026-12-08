@@ -7,25 +7,37 @@ export const homeValue = {
   meta: {
     title: `Free In-Home Appraisals in Dallas–Fort Worth | ${config.brand}`,
     description: `Decluttering your home? ${config.brand} assesses bags, watches, jewelry, tableware, and hobby items at home. Free appraisal and travel. One item is enough.`,
+    // TODO: remove once the licensed photos are in (public/images/home-value/README.md). Until then the page is live
+    // for testing but kept out of search results: it shows watermarked stock previews. A noindex page has no canonical.
+    noindex: true,
   },
   contact: {
     call: `Call ${config.brand}`,
     request: 'Request a Visit',
     stickyCall: 'Call',
     phonePending: 'Phone number pending.',
-    preference: 'Send a request and our team will contact you to arrange a visit.',
+    // The text link under the hero's request button: "or call (877) 745-7677".
+    callInline: 'or call',
   },
   hero: {
     label: 'Free in-home appraisals in Dallas–Fort Worth',
     headline: "Before you clear it out, find out what it's worth.",
-    body: `Bags you no longer use. Tableware tucked away. Things from an old hobby. ${config.brand} comes to your home to assess them together, so you can decide what to keep and what to sell.`,
-    reassurances: ['Free appraisal and travel.', 'One item is enough.', "Just curious about the value? That's welcome, too."],
-    image: '/images/home-value/hero-sample.svg',
-    imageAlt: 'Illustration of bags, a watch, jewelry, tableware and hobby belongings on shelves at home.',
+    // Each point has a line icon in the page (src/pages/home-value.astro), in this order.
+    reassurances: ['Free appraisal and travel.', 'One item is enough.', "Just curious? That's welcome."],
+    // Stock photos: sources and licenses are listed in public/images/home-value/README.md.
+    image: { src: '/images/home-value/garage-boxes.jpg', width: 1000, height: 667, alt: 'Photo of garage shelves stacked with boxes and storage bins.' },
+    caption: 'Photo for illustration only.',
+    // The same line as the Gold LP's hero. The registration number beside it comes from config.registration.
+    listing: `Part of ${config.group.name} (Tokyo: 7685)`,
   },
   empathy: {
     heading: 'Sound familiar?',
-    items: ['You bought it years ago, but hardly use it now.', "It was a gift, and it's still tucked away.", "You used to collect it. Now you're ready to make some room."],
+    // The photos are decorative (empty alt): the sentence on each card says what it is about.
+    items: [
+      { text: 'You bought it years ago, but hardly use it now.', image: '/images/home-value/hero-c.jpg', width: 1000, height: 667 },
+      { text: "It was a gift, and it's still tucked away.", image: '/images/home-value/hero-a.jpg', width: 1000, height: 667 },
+      { text: "You used to collect it. Now you're ready to make some room.", image: '/images/home-value/familiar-camera-shelf.jpg', width: 1000, height: 667 },
+    ],
     closing: "You don't need to know what it's worth before you get in touch.",
   },
   categories: {
@@ -33,10 +45,11 @@ export const homeValue = {
     items: homeValueItems,
     body: "Start with the items you have in mind. If something else comes to mind while we're there, you can show us that, too.",
     qualification: 'We can assess your items and explain whether we can make a purchase offer.',
+    caption: 'Photos for illustration only. This is an appraisal and resale service, not junk removal or a whole-home cleanout.',
   },
   decision: {
     heading: 'Know the value. Then decide.',
-    body: 'Hear the appraisal and the offer before choosing what to do. Keep the things you want to keep, consider selling others, or simply learn more about what you have.',
+    body: 'Hear the offer first. Then keep it, sell it, or simply learn what you have.',
   },
   // The people who visit. Photos are the same portraits /silver uses (public/images/silver/).
   appraisers: {
@@ -53,14 +66,17 @@ export const homeValue = {
     body:
       `${config.group.name} is publicly listed in Japan.` +
       (config.group.approved ? ` The group has completed ${config.group.purchaseCount} purchases across ${config.group.regions}.` : ''),
+    // A store photo supplied by the client (the one on the group's corporate site). Not a stock photo.
+    image: { src: '/images/home-value/store-japan.jpg', width: 1600, height: 1066, alt: 'A BuySell group store in Japan' },
   },
   process: {
     heading: 'How a home visit works',
     steps: [
-      { title: 'Tell us what you have.', body: `Call ${config.brand} or send a visit request. Our team will contact you to arrange a time.` },
-      { title: 'Show us your items at home.', body: 'We assess the items you want us to see. You can add other belongings during the visit.' },
-      { title: 'Hear the offer and decide.', body: 'We explain the appraisal. You choose which items, if any, you would like to sell.' },
-      { title: 'If you sell, we collect.', body: purchaseFlow.afterYes },
+      // The step photos are decorative (empty alt).
+      { title: 'Tell us what you have.', body: `Call ${config.brand} or send a visit request. Our team will contact you to arrange a time.`, image: '/images/home-value/step-call.jpg', width: 667, height: 1000 },
+      { title: 'Show us your items at home.', body: 'We assess the items you want us to see. You can add other belongings during the visit.', image: '/images/home-value/step-visit.jpg', width: 1000, height: 667 },
+      { title: 'Hear the offer and decide.', body: 'We explain the appraisal. You choose which items, if any, you would like to sell.', image: '/images/home-value/step-appraise.jpg', width: 1000, height: 668 },
+      { title: 'If you sell, we collect.', body: purchaseFlow.afterYes, image: '/images/home-value/step-collect.jpg', width: 1000, height: 667 },
     ],
     faqHeading: 'A few things you may be wondering.',
     faqs: [
