@@ -7,6 +7,9 @@ export const homeValue = {
   meta: {
     title: `Free In-Home Appraisals in Dallas–Fort Worth | ${config.brand}`,
     description: `Decluttering your home? ${config.brand} assesses bags, watches, jewelry, tableware, and hobby items at home. Free appraisal and travel. One item is enough.`,
+    // TODO: remove once the licensed photos are in (public/images/home-value/README.md). Until then the page is live
+    // for testing but kept out of search results: it shows watermarked stock previews. A noindex page has no canonical.
+    noindex: true,
   },
   contact: {
     call: `Call ${config.brand}`,

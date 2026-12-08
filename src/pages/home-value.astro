@@ -9,7 +9,8 @@ import VisitRequestPanel from '../components/home-value/VisitRequestPanel.astro'
 import StickyBar from '../components/home-value/StickyBar.astro';
 import { absoluteUrl } from '../lib/site-url';
 // The site's own address (Netlify's URL, or a custom domain once set). Without one (a local build) there is no canonical and the page is noindex.
-const canonical = absoluteUrl('/home-value', Astro.site);
+// While c.meta.noindex is set (photo licenses pending), there is no canonical either and the page is noindex everywhere.
+const canonical = c.meta.noindex ? null : absoluteUrl('/home-value', Astro.site);
 const phone = approvedPhone(config.phone);
 // Line icons for the hero's three points, in the order of c.hero.reassurances: a price tag, a box, a magnifier.
 const pointIcons = [
