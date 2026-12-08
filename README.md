@@ -12,7 +12,7 @@
 
 ## 新LP: Home Value
 
-- URL: `/home-value`（**公開中**。2026-11-19 に下書きから公開）。**2026-12-08 から、写真版デザインの本番テスト中で、検索には出しません（`noindex`）。** 写真のライセンス版への差し替えが済んだら、`src/content/lps/home-value/index.ts` の `meta.noindex` を消して、検索に戻します。`/` は `/silver` へリダイレクトします。
+- URL: `/home-value`（**公開中**。2026-11-19 に下書きから公開）。**2026-12-08 から、写真版デザインの本番テスト中で、検索には出しません（`noindex`）。2026-12-09 から、ページと写真に Basic 認証をかけています（テスト用のIDとパスワード。`netlify/edge-functions/home-value-auth.ts`。外すときは、このファイルを消します）。** 写真のライセンス版への差し替えが済んだら、`src/content/lps/home-value/index.ts` の `meta.noindex` を消して、検索に戻します。`/` は `/silver` へリダイレクトします。
 - 文言・事業設定・制作メモ: [src/content/lps/home-value/](src/content/lps/home-value/README.md)
 - 機能・コピー要件: [home-value.en.md](docs/requirements/home-value.en.md)
 - 専用ページ: `src/pages/home-value.astro`（既存LPのダミー情報・フォーム送信スタブを読み込まない）
